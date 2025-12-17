@@ -17,9 +17,10 @@ resource "google_iam_workload_identity_pool_provider" "github" {
   description                        = "GitHub OIDC provider"
 
   attribute_mapping = {
-    "google.subject"       = "assertion.sub"
-    "attribute.actor"      = "assertion.actor"
-    "attribute.repository" = "assertion.repository"
+    "google.subject"             = "assertion.sub"
+    "attribute.actor"            = "assertion.actor"
+    "attribute.repository"       = "assertion.repository"
+    "attribute.repository_owner" = "assertion.repository_owner"
   }
 
   attribute_condition = "assertion.repository_owner == '${var.github_owner}'"
@@ -39,10 +40,10 @@ resource "google_service_account" "github_actions" {
 }
 
 resource "google_service_account_iam_member" "github_actions_wif" {
-  for_each           = toset(var.github_repos)
   service_account_id = google_service_account.github_actions.name
   role               = "roles/iam.workloadIdentityUser"
-  member             = "principalSet://iam.googleapis.com/${google_iam_workload_identity_pool.github_actions.name}/attribute.repository/${each.value}"
+  # Allow all repos from the org to impersonate this SA
+  member             = "principalSet://iam.googleapis.com/${google_iam_workload_identity_pool.github_actions.name}/attribute.repository_owner/${var.github_owner}"
 }
 
 resource "google_artifact_registry_repository_iam_member" "github_actions_writer" {

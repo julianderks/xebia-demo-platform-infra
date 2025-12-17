@@ -114,12 +114,6 @@ variable "gar_repositories" {
   default     = ["applications", "helm"]
 }
 
-variable "github_repos" {
-  description = "List of GitHub repositories allowed to authenticate via Workload Identity Federation (format: owner/repo)"
-  type        = list(string)
-  default     = []
-}
-
 variable "github_owner" {
   description = "GitHub organization or user that owns the repositories"
   type        = string

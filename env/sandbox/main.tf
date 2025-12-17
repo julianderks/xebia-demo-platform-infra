@@ -32,6 +32,5 @@ module "platform" {
   gar_repositories = var.gar_repositories
 
   # GitHub Actions Workload Identity Federation
-  github_repos  = var.github_repos
   github_owner  = var.github_owner
 }
